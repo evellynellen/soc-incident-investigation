@@ -3,10 +3,8 @@ from pathlib import Path
 from collections import Counter
 import re
 
-LOG_FILE = (
-    Path.home()
-    / "TOKKITECH/projects/soc-incident-investigation/evidence/INC-001-authentication.log"
-)
+PROJECT_DIR = Path(__file__).resolve().parents[1]
+LOG_FILE = PROJECT_DIR / "evidence" / "INC-001-authentication.log"
 
 PATTERNS = {
     "login": re.compile(r"login\[\d+\].*(authentication failure|FAILED LOGIN)", re.I),
