@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Dados locais e temporários
+*.tmp
+*.bak
+
+# Segredos
+.env
+*.key
+*.pem
+evidence/*.log
