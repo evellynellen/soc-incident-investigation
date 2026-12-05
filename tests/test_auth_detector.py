@@ -1,18 +1,8 @@
 
 import unittest
-import re
 
-PATTERNS = {
-    "login": re.compile(
-        r"login\[\d+\].*(authentication failure|FAILED LOGIN)", re.I
-    ),
-    "sudo": re.compile(
-        r"sudo\[\d+\].*authentication failure", re.I
-    ),
-    "su": re.compile(
-        r"su\[\d+\].*authentication failure", re.I
-    ),
-}
+from scripts.auth_log_detector import PATTERNS
+
 
 class TestAuthDetector(unittest.TestCase):
 
@@ -30,8 +20,11 @@ class TestAuthDetector(unittest.TestCase):
 
     def test_successful_login_not_detected(self):
         line = "sshd[1054]: Accepted password for labuser"
+
         for pattern in PATTERNS.values():
             self.assertNotRegex(line, pattern)
 
+
 if __name__ == "__main__":
     unittest.main()
+
