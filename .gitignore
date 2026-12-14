@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 
 # Dados locais e temporários
@@ -11,4 +12,6 @@ __pycache__/
 .env
 *.key
 *.pem
+
+# Evidências locais
 evidence/*.log
